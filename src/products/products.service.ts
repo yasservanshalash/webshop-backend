@@ -2,7 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import { ProductsRepository } from './products.repository';
 import { StoresService } from 'src/stores/stores.service';
 import { CreateProductDto, UpdateProductDto } from './products.dto';
-import { UserRole } from 'generated/prisma/enums';
+import { UserRole } from '@prisma/client';
 
 @Injectable()
 export class ProductsService {

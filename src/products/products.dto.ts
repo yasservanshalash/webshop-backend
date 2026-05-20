@@ -1,4 +1,4 @@
-import { ProductStatus } from "generated/prisma/enums";
+import { ProductStatus } from '@prisma/client';
 
 export class CreateProductDto {
     title: string;
@@ -8,7 +8,7 @@ export class CreateProductDto {
     stock: number;
     images: string[];
     status?: ProductStatus;
-    categoryId: string;
+    // categoryId: string;
     storeId: string;
 }
 

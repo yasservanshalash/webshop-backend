@@ -1,7 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { StoresRepository } from './stores.repository';
 import { CreateStoreDto, UpdateStoreDto } from './stores.dto';
-import { UserRole } from 'generated/prisma/enums';
+import { UserRole } from '@prisma/client';
 
 @Injectable()
 export class StoresService {

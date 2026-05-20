@@ -1,5 +1,5 @@
 import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, MinLength } from "class-validator";
-import { UserRole } from "generated/prisma/enums";
+import { UserRole } from '@prisma/client';
 
 export class CreateUserDto {
   @IsEmail()
