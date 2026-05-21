@@ -15,8 +15,27 @@ export class StoresRepository {
         });
     }
 
-    findAll() {
+    findAll(page?: number, limit?: number) {
+        if (!page || !limit) {
+            return this.prisma.store.findMany({
+                include: {
+                    owner: {
+                        select: {
+                            id: true,
+                            name: true,
+                            email: true,
+                            role: true,
+                        },
+                    },
+                    products: true
+                }
+            });
+        }
+        const skip = (page - 1) * limit;
+
         return this.prisma.store.findMany({
+            skip,
+            take: limit,
             include: {
                 owner: {
                     select: {
@@ -29,6 +48,7 @@ export class StoresRepository {
                 products: true
             }
         });
+        
     }
 
     findById(id: string) {

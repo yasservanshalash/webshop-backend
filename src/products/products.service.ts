@@ -26,8 +26,12 @@ export class ProductsService {
         return this.productsRepository.create(data)
     }
 
-    async findAll() {
-        return this.productsRepository.findAll()
+    async findAll(page?: number, limit?: number) {
+        if (!page || !limit) {
+            return this.productsRepository.findAll()
+        }
+        const products = await this.productsRepository.findAll(page, limit)
+        return products
     }
 
     async findById(id: string) {

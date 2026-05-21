@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, Delete, Param, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Patch, Delete, Param, Post, Req, UseGuards, Query } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard';
 import { CreateProductDto, UpdateProductDto } from './products.dto';
 import { ProductsService } from './products.service';
@@ -14,8 +14,8 @@ export class ProductsController {
     }
 
     @Get()
-    findAll() {
-        return this.productsService.findAll()
+    findAll(@Query('page') page?: string, @Query('limit') limit?: string) {
+        return this.productsService.findAll(page ? Number(page) : undefined, limit ? Number(limit) : undefined)
     }
 
     @Get(':id')

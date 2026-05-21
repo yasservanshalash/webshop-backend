@@ -12,10 +12,23 @@ export class ProductsRepository {
         });
     }
 
-    findAll() {
+    findAll(page?: number, limit?: number) {
+        if (!page || !limit) {
+            return this.prisma.product.findMany({
+                include: {
+                    store: true
+                }
+            });
+        }
+        const skip = (page - 1) * limit;
         return this.prisma.product.findMany({
+            skip,
+            take: limit,
             include: {
                 store: true
+            },
+            orderBy: {
+                createdAt: 'desc'
             }
         });
     }

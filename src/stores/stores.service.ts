@@ -15,8 +15,12 @@ export class StoresService {
         return this.storesRepository.create(ownerId, data)
     }
 
-    async findAll() {
-        return this.storesRepository.findAll();
+    async findAll(page?: number, limit?: number) {
+        if (!page || !limit) {
+            return this.storesRepository.findAll();
+        }
+        const stores = await this.storesRepository.findAll(page, limit)
+        return stores
     }
 
     async findById(id: string) {

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard';
 import { CreateStoreDto, UpdateStoreDto } from './stores.dto';
 import { StoresService } from './stores.service';
@@ -15,8 +15,8 @@ export class StoresController {
     }
 
     @Get()
-    async findAll() {
-        return this.storesService.findAll()
+    async findAll(@Query('page') page?: string, @Query('limit') limit?: string) {
+        return this.storesService.findAll(page ? Number(page) : undefined, limit ? Number(limit) : undefined)
     }
 
     @Get(':id')
