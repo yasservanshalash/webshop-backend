@@ -1,4 +1,4 @@
-import { User } from "generated/prisma/client";
+import { User } from '@prisma/client';
 import { CreateUserDto, UpdateUserDto } from "./users.dto";
 
 export interface IUsersRepository {
