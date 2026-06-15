@@ -1,4 +1,4 @@
-import { UserRole } from "generated/prisma/enums";
+import { UserRole } from '@prisma/client';
 import { UsersService } from "../users.service";
 import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
 

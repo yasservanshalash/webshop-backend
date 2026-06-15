@@ -9,6 +9,7 @@ generator client {
 
 datasource db {
   provider = "mongodb"
+  url = env("DATABASE_URL")
 }
 
 enum UserRole {
@@ -63,7 +64,7 @@ model Category {
   name        String    @unique
   slug        String    @unique
   description String?
-  products    Product[]
+  // products    Product[]
   createdAt   DateTime  @default(now())
 }
 
@@ -76,8 +77,8 @@ model Product {
   stock       Int           @default(0)
   images      String[]
   status      ProductStatus @default(INACTIVE)
-  categoryId  String        @db.ObjectId
-  category    Category      @relation(fields: [categoryId], references: [id])
+  // categoryId  String        @db.ObjectId
+  // category    Category      @relation(fields: [categoryId], references: [id])
   orderItems  OrderItem[]
   cartItems   CartItem[]
   favorites   Favorite[]

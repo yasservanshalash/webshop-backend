@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { IUsersRepository } from "./users.interface";
 import { CreateUserDto, UpdateUserDto } from "./users.dto";
-import { User, UserRole } from "generated/prisma/client";
+import { User, UserRole } from '@prisma/client';
 import { PrismaService } from "src/prisma/prisma.service";
 
 @Injectable()

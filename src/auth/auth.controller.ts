@@ -1,7 +1,7 @@
 import { Body, Controller, HttpCode, HttpStatus, Inject, Post, Res } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { SignInDto, SignUpDto } from './auth.dto';
-import { UserRole } from 'generated/prisma/enums';
+import { UserRole } from '@prisma/client';
 import express from 'express';
 
 @Controller('auth')
